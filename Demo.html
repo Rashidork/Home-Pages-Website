@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Solutions Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',   // Blue
+                        secondary: '#dc2626', // Red
+                        accent: '#16a34a',   // Green
+                        dark: '#0f172a',      // Dark blue/black
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .text-change {
+            display: inline-block;
+            min-width: 300px;
+            text-align: left;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tech-logo {
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+        }
+        
+        .tech-logo:hover {
+            transform: translateY(-5px);
+            filter: grayscale(0%);
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #2563eb 0%, #dc2626 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        
+        .glow {
+            text-shadow: 0 0 10px rgba(37, 99, 235, 0.7), 
+                         0 0 20px rgba(37, 99, 235, 0.5);
+        }
+        
+        .card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(37, 99, 235, 0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-icon {
+            transition: all 0.5s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotateY(360deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Canvas Background -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="bg-black bg-opacity-50 backdrop-blur-md fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-accent font-bold text-xl">Digital</span>
+                        <span class="text-primary font-bold text-xl">Solutions</span>
+                    </div>
+                    <div class="hidden md:ml-10 md:flex md:space-x-8">
+                        <a href="#" class="text-white px-3 py-2 rounded-md text-sm font-medium hover:text-accent transition">Homepage</a>
+                        <a href="#" class="text-white px-3 py-2 rounded-md text-sm font-medium hover:text-accent transition">Service</a>
+                        <a href="#" class="text-white px-3 py-2 rounded-md text-sm font-medium hover:text-accent transition">Blog</a>
+                        <a href="#" class="text-white px-3 py-2 rounded-md text-sm font-medium hover:text-accent transition">Testminone</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button class="btn-primary text-white px-4 py-2 rounded-md text-sm font-medium pulse">
+                        Contact Form
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-48 lg:pb-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold">
+                    We Build Digital Solutions That
+                    <div class="mt-4 text-accent text-change fade-in glow" id="changing-text">Drive Growth</div>
+                </h1>
+                <p class="mt-8 max-w-2xl mx-auto text-xl text-gray-300">
+                    Creating innovative digital experiences that help businesses thrive in the modern marketplace.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <button class="btn-primary text-white px-6 py-3 rounded-md text-sm font-medium">
+                        Our Services
+                    </button>
+                    <button class="bg-white text-dark px-6 py-3 rounded-md text-sm font-medium hover:bg-gray-200">
+                        View Projects
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="py-12 bg-black bg-opacity-30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Our Digital Solutions</h2>
+                <div class="h-1 w-20 bg-accent mx-auto mt-2"></div>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-300">We offer a full spectrum of digital services to help your business grow</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card card p-8">
+                    <div class="service-icon bg-primary bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-code text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mt-6 text-center">Web Development</h3>
+                    <p class="mt-4 text-gray-300 text-center">Custom websites and web applications built with modern technologies for optimal performance.</p>
+                </div>
+                
+                <div class="service-card card p-8">
+                    <div class="service-icon bg-primary bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-mobile-alt text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mt-6 text-center">Mobile Apps</h3>
+                    <p class="mt-4 text-gray-300 text-center">Cross-platform mobile applications that deliver seamless user experiences.</p>
+                </div>
+                
+                <div class="service-card card p-8">
+                    <div class="service-icon bg-primary bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-paint-brush text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mt-6 text-center">UI/UX Design</h3>
+                    <p class="mt-4 text-gray-300 text-center">User-centered design that enhances engagement and drives conversions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Logos -->
+    <div class="py-12 bg-black bg-opacity-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Our Technology Stack</h2>
+                <div class="h-1 w-20 bg-accent mx-auto mt-2"></div>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-300">We leverage cutting-edge technologies to build robust digital solutions</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                <div class="tech-logo flex flex-col items-center justify-center p-6">
+                    <i class="fab fa-html5 text-6xl text-orange-500 mb-2"></i>
+                    <span class="text-white mt-2">HTML5</span>
+                </div>
+                <div class="tech-logo flex flex-col items-center justify-center p-6">
+                    <i class="fab fa-css3-alt text-6xl text-blue-500 mb-2"></i>
+                    <span class="text-white mt-2">CSS3</span>
+                </div>
+                <div class="tech-logo flex flex-col items-center justify-center p-6">
+                    <i class="fab fa-js text-6xl text-yellow-400 mb-2"></i>
+                    <span class="text-white mt-2">JavaScript</span>
+                </div>
+                <div class="tech-logo flex flex-col items-center justify-center p-6">
+                    <i class="fab fa-react text-6xl text-blue-400 mb-2"></i>
+                    <span class="text-white mt-2">React</span>
+                </div>
+                <div class="tech-logo flex flex-col items-center justify-center p-6">
+                    <i class="fab fa-node-js text-6xl text-green-500 mb-2"></i>
+                    <span class="text-white mt-2">Node.js</span>
+                </div>
+                <div class="tech-logo flex flex-col items-center justify-center p-6">
+                    <i class="fab fa-python text-6xl text-blue-300 mb-2"></i>
+                    <span class="text-white mt-2">Python</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="py-16 bg-gradient-to-r from-primary/20 to-secondary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white">150+</div>
+                    <div class="text-gray-300 mt-2">Projects</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white">98%</div>
+                    <div class="text-gray-300 mt-2">Client Satisfaction</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white">50+</div>
+                    <div class="text-gray-300 mt-2">Team Members</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white">12+</div>
+                    <div class="text-gray-300 mt-2">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white">Ready to Start Your Project?</h2>
+                <div class="h-1 w-20 bg-accent mx-auto mt-2"></div>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-300">Get in touch with us and let's build something amazing together</p>
+            </div>
+            
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <div class="card p-8 h-full">
+                        <h2 class="text-3xl font-bold text-white">Get In Touch</h2>
+                        <p class="mt-4 text-lg text-gray-300">
+                            Have a project in mind? Fill out the form and our team will get back to you within 24 hours.
+                        </p>
+                        <div class="mt-8">
+                            <div class="flex items-center mt-4">
+                                <div class="flex-shrink-0 bg-primary rounded-md p-3">
+                                    <i class="fas fa-envelope text-white text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-lg font-medium text-white">Email Us</p>
+                                    <p class="text-accent">contact@digitalsolutions.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center mt-4">
+                                <div class="flex-shrink-0 bg-primary rounded-md p-3">
+                                    <i class="fas fa-phone text-white text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-lg font-medium text-white">Call Us</p>
+                                    <p class="text-accent">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center mt-4">
+                                <div class="flex-shrink-0 bg-primary rounded-md p-3">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-lg font-medium text-white">Visit Us</p>
+                                    <p class="text-accent">123 Innovation Blvd, Tech City</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-8 transform transition duration-500 hover:scale-[1.02]">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-white">Name</label>
+                            <input type="text" id="name" class="mt-1 form-input block w-full px-4 py-3 bg-dark border border-gray-700 rounded-md shadow-sm text-white focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-white">Email</label>
+                            <input type="email" id="email" class="mt-1 form-input block w-full px-4 py-3 bg-dark border border-gray-700 rounded-md shadow-sm text-white focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-white">Service</label>
+                            <select id="service" class="mt-1 form-input block w-full px-4 py-3 bg-dark border border-gray-700 rounded-md shadow-sm text-white focus:ring-primary focus:border-primary">
+                                <option>Web Development</option>
+                                <option>Mobile App Development</option>
+                                <option>UI/UX Design</option>
+                                <option>Digital Marketing</option>
+                                <option>Consulting</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-white">Message</label>
+                            <textarea id="message" rows="4" class="mt-1 form-input block w-full px-4 py-3 bg-dark border border-gray-700 rounded-md shadow-sm text-white focus:ring-primary focus:border-primary"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-primary w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="flex justify-center md:order-2 space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+                <div class="mt-8 md:mt-0 md:order-1">
+                    <p class="text-center text-base text-gray-400">
+                        &copy; 2023 Digital Solutions. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Canvas Background Animation
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size to window size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Tech icons to display
+        const techIcons = [
+            { name: 'html', color: '#e34c26' },
+            { name: 'css', color: '#264de4' },
+            { name: 'js', color: '#f0db4f' },
+            { name: 'react', color: '#61dbfb' },
+            { name: 'node', color: '#68a063' },
+            { name: 'python', color: '#306998' },
+            { name: 'database', color: '#00758f' },
+            { name: 'api', color: '#6c5ce7' },
+            { name: 'cloud', color: '#00a8ff' },
+            { name: 'git', color: '#f34f29' }
+        ];
+        
+        // Particle class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 25 + 10;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 3 - 1.5;
+                this.tech = techIcons[Math.floor(Math.random() * techIcons.length)];
+                this.angle = 0;
+                this.spin = Math.random() * 0.05 - 0.025;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.angle += this.spin;
+                
+                // Bounce off edges
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                
+                // Draw icon background
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size/2, 0, Math.PI * 2);
+                ctx.fillStyle = this.tech.color + '20';
+                ctx.fill();
+                
+                // Draw icon
+                ctx.font = `${this.size}px FontAwesome`;
+                ctx.fillStyle = this.tech.color;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                
+                let iconChar;
+                switch(this.tech.name) {
+                    case 'html': iconChar = '\uf13b'; break;
+                    case 'css': iconChar = '\uf38b'; break;
+                    case 'js': iconChar = '\uf3b9'; break;
+                    case 'react': iconChar = '\uf41b'; break;
+                    case 'node': iconChar = '\uf3d3'; break;
+                    case 'python': iconChar = '\uf3e2'; break;
+                    case 'database': iconChar = '\uf1c0'; break;
+                    case 'api': iconChar = '\uf1e6'; break;
+                    case 'cloud': iconChar = '\uf0c2'; break;
+                    case 'git': iconChar = '\uf1d3'; break;
+                    default: iconChar = '\uf121';
+                }
+                
+                ctx.fillText(iconChar, 0, 0);
+                ctx.restore();
+            }
+        }
+        
+        // Connection class
+        class Connection {
+            constructor(particle1, particle2) {
+                this.p1 = particle1;
+                this.p2 = particle2;
+                this.distance = Math.sqrt(
+                    Math.pow(this.p2.x - this.p1.x, 2) + 
+                    Math.pow(this.p2.y - this.p1.y, 2)
+                );
+                this.active = false;
+            }
+            
+            update() {
+                // Activate connection if particles are close
+                this.active = this.distance < 150;
+            }
+            
+            draw() {
+                if (!this.active) return;
+                
+                ctx.beginPath();
+                ctx.moveTo(this.p1.x, this.p1.y);
+                ctx.lineTo(this.p2.x, this.p2.y);
+                ctx.strokeStyle = `rgba(37, 99, 235, ${1 - this.distance/150})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        }
+        
+        // Create particles and connections
+        const particles = [];
+        const connections = [];
+        const particleCount = 15;
+        
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        // Create connections between particles
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                connections.push(new Connection(particles[i], particles[j]));
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw connections
+            connections.forEach(conn => {
+                conn.update();
+                conn.draw();
+            });
+            
+            // Update and draw particles
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Mouse interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        let mouseRadius = 100;
+        
+        canvas.addEventListener('mousemove', (e) => {
+            mouseX = e.x;
+            mouseY = e.y;
+            
+            // Add interaction with particles
+            particles.forEach(particle => {
+                const dx = particle.x - mouseX;
+                const dy = particle.y - mouseY;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                
+                if (distance < mouseRadius) {
+                    // Push particles away from mouse
+                    particle.x += dx / distance * 3;
+                    particle.y += dy / distance * 3;
+                }
+            });
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Start animation
+        animate();
+        
+        // Text rotation animation
+        const textArray = ["Drive Growth", "Deliver Results", "Accelerate Success", "Scale With Your Business"];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const textElement = document.getElementById('changing-text');
+        
+        function typeEffect() {
+            const currentText = textArray[textIndex];
+            
+            if (isDeleting) {
+                // Remove character
+                textElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                // Add character
+                textElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            // Initial typing speed
+            let typeSpeed = 100;
+            
+            if (isDeleting) {
+                typeSpeed /= 2; // Faster when deleting
+            }
+            
+            // If word is complete
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                typeSpeed = 1000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex++;
+                if (textIndex === textArray.length) {
+                    textIndex = 0;
+                }
+            }
+            
+            setTimeout(typeEffect, typeSpeed);
+        }
+        
+        // Start the typing effect on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(typeEffect, 1000);
+        });
+    </script>
+</body>
+</html>

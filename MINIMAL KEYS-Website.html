@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Keychains | Pure White Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #ffffff;
+            --black: #000000;
+            --gray: #f5f5f5;
+            --light-gray: #e8e8e8;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background-color: var(--white);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 400;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--black);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+       /* Improved Hero Section */
+       .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: 
+                linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%),
+                url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjZmZmIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDVMNSAwWk02IDRMNCA2Wk0tMSAxTDEgLTFaIiBzdHJva2U9IiNlOGU4ZTgiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=');
+        }
+
+        .hero-content {
+            max-width: 500px;
+            transform-style: preserve-3d;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: -0.05em;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards 0.3s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            max-width: 90%;
+            font-weight: 300;
+            opacity: 0;
+            margin-bottom: 30px;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards 0.6s;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--black);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards 0.9s;
+            border-radius: 0;
+        }
+
+        .btn:hover {
+            background-color: var(--black);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(0,0,0,0.2);
+            color: var(--black);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0,0,0,0.02);
+            border-color: var(--black);
+            color: var(--black);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            width: 45%;
+            height: 80%;
+            max-width: 600px;
+            object-fit: contain;
+            object-position: center;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+            opacity: 0;
+            animation: 
+                fadeIn 1s forwards 1.2s,
+                float 6s ease-in-out infinite 1.2s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* [Rest of your existing CSS remains the same] */
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+            
+            .cta-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .hero-image {
+                width: 100%;
+                height: auto;
+                max-height: 400px;
+                position: relative;
+                margin-top: 50px;
+                filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 0;
+            background-color: var(--gray);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 500px;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .section-title {
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        /* Materials Section */
+        .materials {
+            padding: 120px 0;
+            background-color: var(--white);
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .material-card {
+            padding: 40px 30px;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .material-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Products */
+        .products {
+            padding: 120px 0;
+            background-color: var(--gray);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .product-image {
+            height: 300px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .product-info p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 120px 0;
+            background-color: var(--white);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            position: relative;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 800px;
+        }
+
+        .process-step:nth-child(even) {
+            margin-left: auto;
+        }
+
+        .step-number {
+            font-size: 1.8rem;
+            font-weight: 300;
+            opacity: 0.5;
+            min-width: 60px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 120px 0;
+            background-color: var(--gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 40px;
+            border: 1px solid var(--light-gray);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            opacity: 0.1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 120px 0;
+            background-color: var(--white);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--light-gray);
+            padding: 30px 0;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 120px 0;
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .cta .btn {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .cta .btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 0 40px;
+            background-color: var(--white);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--black);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--black);
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--light-gray);
+            color: #666;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 50px;
+            }
+
+            .hero-image {
+                position: relative;
+                right: auto;
+                width: 100%;
+                margin-top: 50px;
+                height: auto;
+                max-height: 400px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+            
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">MINIMAL KEYS</a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#materials">Materials</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  
+    <!-- Improved Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Designed for<br>Essential Living</h1>
+                <p>Precision-crafted keychains that eliminate clutter while elevating your everyday carry. Minimal in form, exceptional in function.</p>
+                <div class="cta-group">
+                    <a href="#products" class="btn">Shop Collection</a>
+                    <a href="#process" class="btn btn-secondary">Our Craft →</a>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=800&ixlib=rb-4.0.3&q=80&w=800" alt="Minimal Keychain" class="hero-image">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="section-title">
+                        <h2>Our Philosophy</h2>
+                    </div>
+                    <p>At Minimal Keys, we believe that the objects we carry every day should be both beautiful and functional. Our keychains are designed to be the perfect balance of form and function, eliminating unnecessary elements while maintaining exceptional quality.</p>
+                    <p>Founded in 2018, we've dedicated ourselves to creating minimalist accessories that stand the test of time. Each piece is thoughtfully designed to complement your daily routine without adding visual clutter.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1580554530778-ca36943938b2?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&ixlib=rb-4.0.3&q=80&w=600" alt="Our Workshop">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials Section -->
+    <section class="materials" id="materials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Crafted From the Finest Materials</h2>
+                <p>We source only premium materials that age beautifully with time</p>
+            </div>
+            
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-icon">✧</div>
+                    <h3>Premium Metals</h3>
+                    <p>We use surgical-grade stainless steel, titanium, and brass that resist tarnishing and maintain their luster for years.</p>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">⇝</div>
+                    <h3>Full-Grain Leather</h3>
+                    <p>Sourced from reputable tanneries, our leather develops a rich patina over time, becoming more beautiful with use.</p>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">⇶</div>
+                    <h3>Sustainable Wood</h3>
+                    <p>Each wooden element comes from responsibly managed forests and is treated with natural oils for protection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Collection</h2>
+                <p>Select from our range of minimal designs</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixlib=rb-4.0.3&q=80&w=300" alt="Minimal Keychain">
+                    </div>
+                    <div class="product-info">
+                        <h3>Classic Minimal</h3>
+                        <p>Premium stainless steel with matte finish, designed for everyday carry.</p>
+                        <a href="#" class="btn">Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1580554530778-ca36943938b2?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixlib=rb-4.0.3&q=80&w=300" alt="Leather Keychain">
+                    </div>
+                    <div class="product-info">
+                        <h3>Leather Loop</h3>
+                        <p>Full-grain leather with brass hardware that develops character over time.</p>
+                        <a href="#" class="btn">Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1595425977377-6aaf06e19130?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixlib=rb-4.0.3&q=80&w=300" alt="Modern Keychain">
+                    </div>
+                    <div class="product-info">
+                        <h3>Modern Edge</h3>
+                        <p>Titanium with geometric design for those who appreciate clean lines.</p>
+                        <a href="#" class="btn">Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixlib=rb-4.0.3&q=80&w=300" alt="Wooden Keychain">
+                    </div>
+                    <div class="product-info">
+                        <h3>Wood Grain</h3>
+                        <p>Sustainable walnut with polished steel accents for natural warmth.</p>
+                        <a href="#" class="btn">Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596726895385-6c4c7a56a1b5?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixlib=rb-4.0.3&q=80&w=300" alt="Brass Keychain">
+                    </div>
+                    <div class="product-info">
+                        <h3>Brass Classic</h3>
+                        <p>Solid brass that develops a unique patina with each touch.</p>
+                        <a href="#" class="btn">Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596727147705-61a532a659bd?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixlib=rb-4.0.3&q=80&w=300" alt="Carbon Fiber Keychain">
+                    </div>
+                    <div class="product-info">
+                        <h3>Carbon Fiber</h3>
+                        <p>Lightweight yet incredibly durable with a modern technical aesthetic.</p>
+                        <a href="#" class="btn">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Craftsmanship Process</h2>
+                <p>Each keychain undergoes meticulous creation</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Material Selection</h3>
+                        <p>We source only the highest quality metals, leathers, and woods from trusted suppliers who meet our ethical standards.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Precision Cutting</h3>
+                        <p>Using advanced laser cutting technology, each component is cut to exact specifications with micron-level precision.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Hand Finishing</h3>
+                        <p>Every piece receives individual attention from our craftsmen who polish and finish each surface by hand.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Quality Inspection</h3>
+                        <p>Each keychain undergoes rigorous testing for durability, finish quality, and functional performance.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h3>Packaging</h3>
+                        <p>Your keychain is carefully packaged in our minimalist recycled packaging, ready for its new home.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Experiences from those who carry our designs</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>I've carried my Minimal Keys keychain every day for two years and it still looks brand new. The quality is exceptional and I constantly receive compliments on its simple design.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <h4>Alex Morgan</h4>
+                            <p>San Francisco, CA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>The leather has developed such a beautiful patina over time. It's amazing how something so simple can bring so much joy every time I use it. Worth every penny.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <h4>Sarah Chen</h4>
+                            <p>New York, NY</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>After going through countless keychains that broke or tarnished, I finally invested in a Minimal Keys piece. Three years later, it's still my daily companion and looks fantastic.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <h4>Michael Johnson</h4>
+                            <p>London, UK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Answers to common inquiries about our products</p>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I care for my keychain?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Metal keychains require minimal care - simply wipe with a soft cloth if needed. Leather keychains benefit from occasional conditioning with a quality leather cream. Wood keychains should be kept dry and can be treated with natural oils periodically.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is your return policy?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a 30-day return policy for unused items in original condition. Due to the personal nature of our products, we cannot accept returns on used keychains unless there is a manufacturing defect.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you offer international shipping?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we ship worldwide. Delivery times vary by location but typically range from 5-15 business days. All international orders include tracking and may be subject to customs fees.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I customize my keychain?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We currently offer limited customization options including initials engraving on select metal keychains. Please contact our customer service for available customization options.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What makes your keychains different?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our keychains are designed with a strict minimalist philosophy - we remove everything unnecessary while maintaining exceptional functionality. The materials and craftsmanship are superior to mass-produced alternatives, resulting in products that last for years.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Elevate Your Everyday Carry?</h2>
+            <p>Join thousands of satisfied customers who trust Minimal Keys for their daily essentials.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Minimal Keys</h3>
+                    <p>Crafting minimalist accessories designed for daily use and lasting quality.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="#products">All Products</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#process">Our Process</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Wholesale</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Minimal Keys. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+           // Preload hero image
+           const heroImage = new Image();
+        heroImage.src = 'https://images.unsplash.com/photo-1605733513597-a8f8341084e6?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=800&ixlib=rb-4.0.3&q=80&w=800';
+
+        // Hero content micro-interactions
+        const heroContent = document.querySelector('.hero-content');
+        if (window.innerWidth > 768) {
+            heroContent.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                heroContent.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            heroContent.addEventListener('mouseenter', () => {
+                heroContent.style.transition = 'all 0.5s ease';
+            });
+
+            heroContent.addEventListener('mouseleave', () => {
+                heroContent.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                heroContent.style.transition = 'all 1s ease';
+            });
+        }
+
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+                
+                // Change the plus/minus icon
+                const icon = question.querySelector('span:last-child');
+                icon.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // Scroll animations
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.product-card, .material-card, .testimonial-card, .process-step, .section-title');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(el => {
+                observer.observe(el);
+            });
+        };
+        
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
